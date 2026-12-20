@@ -61,8 +61,8 @@ while IFS= read -r -d '' archive; do
 # 仅收集 macOS updater 包，避免误匹配 deb 内的 data.tar.gz 等
 done < <(find "$BUNDLES_DIR" -type f -iname '*.app.tar.gz' ! -iname '*.sig' -print0)
 
-# Windows NSIS installer + updater 签名（Tauri v2 直接签 setup.exe，无 .nsis.zip 包装）
-find "$BUNDLES_DIR" -type f -path '*/nsis/*' -iname '*.exe' -print0 \
+# Windows installer（Inno Setup 优先，兼容历史 NSIS tag）+ updater 签名
+find "$BUNDLES_DIR" -type f \( -path '*/inno/*' -o -path '*/nsis/*' \) -iname '*.exe' -print0 \
   | while IFS= read -r -d '' f; do
       cp "$f" "${OUTPUT_DIR}/Slate-${VERSION}-setup.exe"
       sig_file="${f}.sig"

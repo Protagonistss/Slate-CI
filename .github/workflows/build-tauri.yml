@@ -106,13 +106,26 @@ jobs:
         shell: bash
         run: pnpm run verify-cli-artifacts
 
+      - name: Ensure Inno Setup 6 (Windows)
+        if: inputs.platform == 'windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+
       - name: Build Tauri (Windows)
         if: inputs.platform == 'windows'
         shell: bash
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.tauri_signing_private_key }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.tauri_signing_private_key_password }}
-        run: pnpm run tauri:build
+        run: |
+          if [ -f "native/scripts/build-windows-installer.mjs" ]; then
+            pnpm run tauri:build:win
+          else
+            pnpm run tauri:build
+          fi
 
       # 使用 Slate 仓库内脚本，避免 pnpm run tauri:build -- --target 错误传参
       - name: Build Tauri (macOS — Intel + Apple Silicon)
