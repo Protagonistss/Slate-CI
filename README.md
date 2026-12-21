@@ -1,6 +1,7 @@
 <div align="center">
+  <img src="./assets/app-icon.svg" width="96" height="96" alt="Slate Logo" />
   <h1>Slate</h1>
-  <p><strong>由 AI 驱动的现代化代码编辑器，重塑智能编程新体验。</strong></p>
+  <p><strong>面向 AI 时代开发者的沉静工程工作台。</strong></p>
 
   <p>
     <a href="./README_en.md">English</a> | 简体中文
@@ -9,6 +10,14 @@
   [![GitHub release](https://img.shields.io/github/v/release/Protagonistss/Slate-CI?color=blue&label=最新版本)](https://github.com/Protagonistss/Slate-CI/releases)
   [![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#-下载与安装)
 </div>
+
+## 🧭 产品理念
+
+Slate 取意于 **Clean Slate（纯粹的起点）**。AI 时代的代码编辑器不应只是叠加在侧边栏里的聊天框，而应成为开发者与 AI 协同构建可靠系统的专注工作台：
+
+* **秩序与专注**：克制、低噪的界面设计，剔除冗余干扰，让注意力始终停留在代码结构、变更审阅与真实运行结果上。
+* **协同而非黑盒**：由状态机驱动规划、执行与验证闭环，关键动作与工作区变更由开发者审阅把关，每一步可控、可追溯。
+* **原生与开放**：依托 Rust / Tauri 原生性能底座与开放的 MCP 协议，将本地开发环境、工具链与 AI 能力自然融为一体。
 
 ## ✨ 核心特性
 

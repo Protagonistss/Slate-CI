@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151619" />
+      <stop offset="100%" stop-color="#090a0c" />
+    </linearGradient>
+  </defs>
+
+  <!-- 保留 macOS Dock 84.375% 外圈留白 -->
+  <g transform="translate(40, 40) scale(0.84375)">
+    <!-- 纯中性黑曜石超椭圆底板与双层极细精工描边 -->
+    <rect x="6" y="6" width="500" height="500" rx="116" fill="url(#bgGradient)" stroke="#26282e" stroke-width="4" />
+    <rect x="16" y="16" width="480" height="480" rx="106" fill="none" stroke="#3e414a" stroke-width="1.5" stroke-opacity="0.45" />
+
+    <!-- X4 · 穹顶石台（纯黑白高定 · 冷银双阶）：光学垂直居中 -->
+    <g transform="translate(256, 260) scale(1.03)">
+      <!-- 连续纯白建筑穹拱 -->
+      <path
+        d="M -134,100 L -134,-4 A 134,134 0 0 1 134,-4 L 134,16 Q 134,34 116,34 L 88,34 Q 70,34 70,16 L 70,-4 A 70,70 0 0 0 -70,-4 L -70,100 Q -70,130 -100,130 L -104,130 Q -134,130 -134,100 Z"
+        fill="#f8f8fa"
+      />
+      <!-- 悬浮冷银水平工作石台（30px 瑞士网格呼吸隙） -->
+      <rect x="-40" y="64" width="174" height="66" rx="33" fill="#9a9ea8" />
+    </g>
+  </g>
+</svg>

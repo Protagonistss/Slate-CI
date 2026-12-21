@@ -1,6 +1,7 @@
 <div align="center">
+  <img src="./assets/app-icon.svg" width="96" height="96" alt="Slate Logo" />
   <h1>Slate</h1>
-  <p><strong>An AI-driven modern code editor that reshapes the intelligent programming experience.</strong></p>
+  <p><strong>A calm, AI-native engineering workbench for modern developers.</strong></p>
 
   <p>
     English | <a href="./README.md">简体中文</a>
@@ -9,6 +10,14 @@
   [![GitHub release](https://img.shields.io/github/v/release/Protagonistss/Slate-CI?color=blue&label=Latest%20Release)](https://github.com/Protagonistss/Slate-CI/releases)
   [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#-download--installation)
 </div>
+
+## 🧭 Product Philosophy
+
+Named after **Clean Slate**, Slate is built on a simple conviction: an AI-era code editor shouldn't be just a chat box bolted onto a sidebar, but a focused workbench where developers and AI engineer reliable systems together:
+
+* **Order & Focus**: Restrained, low-noise visual design that strips away distractions and keeps attention on code structure, change review, and verifiable results.
+* **Collaboration, Not a Black Box**: State-machine-driven planning, execution, and verification with human-in-the-loop approvals and workspace review so every step stays controlled and traceable.
+* **Native & Open**: Powered by Rust and Tauri for native speed, paired with the open Model Context Protocol (MCP) to connect seamlessly with your local toolchain.
 
 ## ✨ Core Features
 
