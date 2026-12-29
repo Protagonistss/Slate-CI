@@ -11,6 +11,11 @@ on:
         description: 用于 artifact 命名的 ref 安全字符串
         type: string
         required: true
+      expected_version:
+        description: 期望发布版本号（来自 release_tag，留空则不校验）
+        type: string
+        required: false
+        default: ''
       platform:
         description: 目标平台 (windows | macos | linux)
         type: string
@@ -78,6 +83,36 @@ jobs:
           node-version: ${{ inputs.node_version }}
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
+
+      - name: Verify release version consistency
+        if: inputs.expected_version != ''
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const expected = process.env.EXPECTED_VERSION.trim();
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+            const tauri = JSON.parse(fs.readFileSync("native/desktop/tauri.conf.json", "utf8")).version;
+            const cargoText = fs.readFileSync("native/desktop/Cargo.toml", "utf8");
+            const m = cargoText.match(/^version\s*=\s*"([^"]+)"/m);
+            const cargo = m ? m[1] : "";
+            const mismatches = [
+              ["package.json", pkg],
+              ["native/desktop/tauri.conf.json", tauri],
+              ["native/desktop/Cargo.toml", cargo],
+            ].filter(([, v]) => v !== expected);
+            if (mismatches.length > 0) {
+              console.error(
+                `ERROR: release_tag expects version ${expected}, but source repo has mismatches: ` +
+                mismatches.map(([k, v]) => `${k}=${v}`).join(", ") +
+                ". Bump Slate version files and tag before triggering release."
+              );
+              process.exit(1);
+            }
+            console.log(`Verified source versions match release version ${expected}`);
+          '
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable

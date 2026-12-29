@@ -110,8 +110,10 @@ NOTES="${RELEASE_NOTES:-Slate ${VERSION}}"
 PUB_DATE="${RELEASE_PUB_DATE:-$(date -u +"%Y-%m-%dT%H:%M:%SZ")}"
 
 python3 - "$MANIFEST_PATH" "$VERSION" "$NOTES" "$PUB_DATE" "$RELEASE_BASE_URL" "$OUTPUT_DIR" <<'PY'
+import base64
 import json
 import pathlib
+import re
 import sys
 
 manifest_path, version, notes, pub_date, release_base_url, output_dir = sys.argv[1:7]
@@ -132,9 +134,20 @@ for pattern, platform in mapping.items():
     sig_path = pathlib.Path(str(archive_path) + ".sig")
     if not archive_path.exists() or not sig_path.exists():
         continue
+    sig_text = sig_path.read_text(encoding="utf-8").strip()
+    try:
+        decoded = base64.b64decode(sig_text).decode("utf-8", errors="replace")
+    except Exception as exc:
+        raise SystemExit(f"ERROR: failed to decode signature {sig_path.name}: {exc}") from exc
+    m = re.search(r"version:([^\s]+)", decoded)
+    if m and m.group(1) != version:
+        raise SystemExit(
+            f"ERROR: updater signature {sig_path.name} was signed for version {m.group(1)!r}, "
+            f"expected {version!r}. Refusing to publish mismatched updater manifest."
+        )
     platforms[platform] = {
         "url": f"{release_base_url}/{archive_name}",
-        "signature": sig_path.read_text(encoding="utf-8").strip(),
+        "signature": sig_text,
     }
 
 if not platforms:

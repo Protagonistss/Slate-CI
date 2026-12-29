@@ -68,6 +68,7 @@ jobs:
     with:
       ref: ${{ needs.prepare.outputs.ref }}
       ref_slug: ${{ needs.prepare.outputs.ref_slug }}
+      expected_version: ${{ needs.prepare.outputs.version }}
       platform: ${{ matrix.platform }}
       runner: ${{ matrix.runner }}
       slate_repo: ${{ vars.SLATE_PRIVATE_REPO || 'AISlate/Slate' }}
